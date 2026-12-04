@@ -5,6 +5,7 @@
 <br/>
 
 <a href="#google-adk"><img src="./assets/chip-adk.svg" height="36" alt="Google ADK" /></a>
+<a href="#elephant-goldfish-model"><img src="./assets/chip-egm.svg" height="36" alt="Elephant Goldfish Model" /></a>
 <a href="#pytorch"><img src="./assets/chip-pytorch.svg" height="36" alt="PyTorch" /></a>
 <a href="#apache-seatunnel"><img src="./assets/chip-seatunnel.svg" height="36" alt="Apache SeaTunnel" /></a>
 <a href="#apache-beam"><img src="./assets/chip-beam.svg" height="36" alt="Apache Beam" /></a>
@@ -20,13 +21,13 @@
 <img src="./assets/sec-current.svg" width="100%" alt="Currently working on" />
 
 <p align="center">
-<a href="https://github.com/google/adk-python/issues/8364"><img src="./assets/card-adk.svg" width="49%" alt="Google ADK Python: bounding tool results. Issue #8364, in progress." /></a>
+<a href="https://github.com/google/adk-python/pull/8512"><img src="./assets/card-adk.svg" width="49%" alt="Google ADK Python: bounding tool results. Issue #8364, PR #8512, under review." /></a>
 <a href="https://github.com/apache/seatunnel/pull/13402"><img src="./assets/card-seatunnel.svg" width="49%" alt="Apache SeaTunnel: pip install launcher. Issue #12707, PR #13402, under review." /></a>
 </p>
 
 <div align="center">
 
-**Google ADK Python** · Issue [#8364](https://github.com/google/adk-python/issues/8364)
+**Google ADK Python** · Issue [#8364](https://github.com/google/adk-python/issues/8364) · PR [#8512](https://github.com/google/adk-python/pull/8512)
 &nbsp;&nbsp;|&nbsp;&nbsp;
 **Apache SeaTunnel** · Issue [#12707](https://github.com/apache/seatunnel/issues/12707) · PR [#13402](https://github.com/apache/seatunnel/pull/13402)
 
@@ -55,11 +56,26 @@ It is opt-in: caching stays off unless you configure it.
 
 | Status | PR | What was wrong, and what I did | Issue |
 |:---:|:---:|---|:---:|
+| <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#2584](https://github.com/google/adk-go/pull/2584)** | **Agents paused for human input listed a call that did not exist.** When Gemini streamed a tool call's arguments, the A2A server also collected the call from the partial chunk, which has a different ID. Clients that answered the real call got `no input provided` for the phantom one. Only complete events are collected now, so answering the call resumes the task. | [#2583](https://github.com/google/adk-go/issues/2583) |
+| <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#2441](https://github.com/google/adk-go/pull/2441)** | **Claude was told that failed tool calls had succeeded.** Every tool result was sent with `is_error: false`, so Claude read a failure as a normal answer that mentioned an error. Failed calls are now flagged as errors, while keeping each result valid for the Messages API. | [#2440](https://github.com/google/adk-go/issues/2440) |
+| <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#2581](https://github.com/google/adk-go/pull/2581)** | **One skill file could break every run of an agent.** A `SKILL.md` whose closing `---` was the last line, with no newline after it, was rejected, and that error failed every request. The parser now accepts it, matching adk-python. | [#2575](https://github.com/google/adk-go/issues/2575) |
+| <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#2580](https://github.com/google/adk-go/pull/2580)** | **Tool calls cut off by the token limit still ran.** With OpenAI-compatible models, a reply that hit the limit mid-call either ran the tool with empty arguments or failed the whole run. Cut-off calls are now dropped, and the reply keeps its text and reports `MAX_TOKENS`. | [#2574](https://github.com/google/adk-go/issues/2574) |
 | <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#2434](https://github.com/google/adk-go/pull/2434)** | **Claude refusals and cut-off replies looked like successful empty answers.** When Claude stopped with no content (a refusal or `max_tokens`), no error code was set, so agents treated the turn as a success. It is now reported as a model error on both streaming and non-streaming paths. | [#2433](https://github.com/google/adk-go/issues/2433) |
 | <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#2401](https://github.com/google/adk-go/pull/2401)** | **Prompt placeholders failed inside callbacks, plugins and tools** with `unexpected context type`. `{key}` and `{artifact.name}` now resolve from those contexts too, and session state is still read only when needed. | [#2399](https://github.com/google/adk-go/issues/2399) |
 | <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#2400](https://github.com/google/adk-go/pull/2400)** | **Memory search missed words in mixed-language queries**, so `Pythonについて教えて` found nothing about Python. Queries are now split the same way as stored text, and lowercasing no longer breaks words into false partial matches. | [#2398](https://github.com/google/adk-go/issues/2398) |
 | <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#1748](https://github.com/google/adk-go/pull/1748)** | **Optional prompt placeholders like `{user_data?}` swallowed every error**, even a dead database, and the agent carried on with a broken prompt. Now only a genuine "not found" is ignored. | [#1747](https://github.com/google/adk-go/issues/1747) |
 | <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#1729](https://github.com/google/adk-go/pull/1729)** | **Vertex AI memory silently dropped code-execution and file data**, so agents forgot the code they had run and made things up on the next turn. Added the missing round-trip serialization. | [#1728](https://github.com/google/adk-go/issues/1728) |
+
+<br/>
+
+<a name="elephant-goldfish-model"></a>
+<img src="./assets/sec-egm.svg" width="100%" alt="Google Elephant Goldfish Model" />
+
+| Status | PR | What was wrong, and what I did | Issue |
+|:---:|:---:|---|:---:|
+| <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#580](https://github.com/google/elephant-goldfish-model/pull/580)** | **A failed OpenCode install left a half-built folder behind**, and every retry then failed with `FileExistsError` until the user found and deleted it by hand. A failed install now removes only the folder it created, so the same command can simply be rerun. | [#480](https://github.com/google/elephant-goldfish-model/issues/480) |
+| <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#581](https://github.com/google/elephant-goldfish-model/pull/581)** | **A failed plugin build blocked every retry.** If packaging stopped partway (a full disk, a filesystem without hard links, Ctrl-C), the partial output stayed and the next build refused to start. The script now removes only what that run created. | [#479](https://github.com/google/elephant-goldfish-model/issues/479) |
+| <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#582](https://github.com/google/elephant-goldfish-model/pull/582)** | **Agents following `AGENTS.md` failed the PR scope check.** The guide used an em dash (`—`) in track names, while the PR template and both checkers require `--`. Aligned the names so copied track names pass. | [#481](https://github.com/google/elephant-goldfish-model/issues/481) |
 
 <br/>
 
@@ -112,6 +128,7 @@ FP16/BF16 training can overflow to infinity, and `∞ − ∞` silently produces
 
 | Status | PR | What was wrong, and what I did | Issue |
 |:---:|:---:|---|:---:|
+| <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#41393](https://github.com/apache/beam/pull/41393)** | **Sklearn pandas pipelines silently ignored `inference_args`.** The arguments reached the handler but were never passed to `model.predict`, so `RunInference(..., inference_args=...)` had no effect and raised no error. They are now passed through, as the NumPy handler already did. | [#41385](https://github.com/apache/beam/issues/41385) |
 | <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#41405](https://github.com/apache/beam/pull/41405)** | **One failed model load left a worker stuck.** After a transient error in a multi-model `KeyedModelHandler`, the model was reloaded on every batch, and evicting or updating it crashed with `KeyError`. A failed load now leaves nothing behind, so the next batch retries and caches it normally. | [#41404](https://github.com/apache/beam/issues/41404) |
 | <img src="./assets/status-merged.svg" width="66" alt="Merged" /> | **[#41389](https://github.com/apache/beam/pull/41389)** | **ONNX and XGBoost pipelines silently ignored model updates** and kept predicting with the old model. Both handlers now load the new model path, and ONNX predictions report which `model_id` produced them. | [#41384](https://github.com/apache/beam/issues/41384) |
 
@@ -119,8 +136,6 @@ FP16/BF16 training can overflow to infinity, and `∞ − ∞` silently produces
 
 <a name="microsoft-agent-framework"></a>
 <img src="./assets/sec-maf.svg" width="100%" alt="Microsoft Agent Framework" />
-
-> **Note:** the Microsoft repository is temporarily private for security reasons. The links below will work again once it is back.
 
 ### Time limits for agent tool loops &nbsp;<img src="./assets/status-merged.svg" height="22" align="center" alt="Merged" />
 
@@ -153,9 +168,9 @@ I'm fixing this in two phases.
 
 A finished task was deleted from memory the instant it completed, so restoring a session snapshot taken *while it was running* could not find it and threw the result away. Finished tasks are now kept until they are cleared, every run is tagged with an execution ID so a stale snapshot can never pick up another run's result, and `release_session(timeout=...)` returns on time even if a task ignores cancellation.
 
-**Phase 2: architecture decision record** &nbsp;<img src="./assets/status-review.svg" height="20" align="center" alt="Under Review" />
+**Phase 2: ADR [#10150](https://github.com/microsoft/agent-framework/pull/10150)** &nbsp;<img src="./assets/status-review.svg" height="20" align="center" alt="Under Review" />
 
-I have submitted the **ADR** for the real cross-server design, and will start implementing it as soon as the Microsoft team accepts it.
+I wrote the **architecture decision record (ADR 0054)** for the real cross-server design, as the maintainers asked. It compares five options and recommends a shared coordination contract for both Python and .NET. I will start implementing it as soon as the Microsoft team accepts it.
 
 ### More work
 
